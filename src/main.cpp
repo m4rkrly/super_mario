@@ -34,8 +34,10 @@
 
 #ifdef QT
 #include "qt_app_factory.hpp"
-#else
-#include "console_app_factory.hpp"
+#elif defined(WINDOWS_CONSOLE)
+#include "windows_app_factory.hpp"
+#elif defined(LINUX_CONSOLE)
+#include "linux_app_factory.hpp"
 #endif
 
 int main(int argc, char **argv) {
@@ -50,8 +52,10 @@ int main(int argc, char **argv) {
   biv::AppFactory *app_factory = nullptr;
 #ifdef QT
   app_factory = new biv::QtAppFactory(map_height, map_width);
-#else
-  app_factory = new biv::ConsoleAppFactory(map_height, map_width);
+#elif defined(WINDOWS_CONSOLE)
+  app_factory = new biv::WindowsAppFactory(map_height, map_width);
+#elif defined(LINUX_CONSOLE)
+  app_factory = new biv::LinuxAppFactory(map_height, map_width);
 #endif
 
   app_factory->create_app(argc, argv);
